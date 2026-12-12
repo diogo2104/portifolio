@@ -22,11 +22,21 @@ const navLinks = [
   { label: "Contato", href: "#contato" },
 ];
 
-const projects = [
+type Project = {
+  name: string;
+  logo: string | null;
+  desc: string;
+  stack: string[];
+  category: string;
+  color: string;
+  repository?: string;
+};
+
+const projects: Project[] = [
   {
     name: "DP Construsys",
     logo: logoConstrusys,
-    desc: "PDV e ERP completo para materiais de construção: vendas, caixa, estoque, clientes, fornecedores e relatórios.",
+    desc: "Projeto de PDV e ERP para materiais de construção: vendas, caixa, estoque, clientes, fornecedores e relatórios.",
     stack: ["React", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
     category: "ERP / PDV",
     color: "#0c1a30",
@@ -65,17 +75,19 @@ const projects = [
   },
   {
     name: "Creperia Mix Sabores",
+    repository: "https://github.com/diogo2104/sistem-creperia",
     logo: logoMixSabores,
-    desc: "PDV e ERP para creperia: vendas, pedidos, caixa, estoque, clientes, despesas e relatórios administrativos.",
+    desc: "Protótipo de gestão comercial com telas de vendas, pedidos, estoque e relatórios; backend em desenvolvimento.",
     stack: ["React", "TypeScript", "Ruby on Rails", "PostgreSQL"],
     category: "Food & Beverage",
     color: "#140e04",
   },
   {
     name: "Portal Lagoinha",
+    repository: "https://github.com/diogo2104/Site-PortalLagoinha",
     logo: null,
-    desc: "Plataforma web institucional reunindo site, blog de conteúdos e geração de impressões para o Portal Lagoinha.",
-    stack: ["React", "TypeScript", "Node.js", "Express"],
+    desc: "Site de conteúdo regional, eventos e informações locais; área administrativa ainda demonstrativa.",
+    stack: ["HTML", "CSS", "JavaScript"],
     category: "Web",
     color: "#08121e",
   },
@@ -83,17 +95,22 @@ const projects = [
     name: "AgroGesys",
     logo: null,
     desc: "Gestão de propriedades rurais com rebanhos, pesagens, vacinações, reprodução, produção de leite e relatórios.",
-    stack: ["Ruby on Rails", "React", "Angular", "TypeScript", "PostgreSQL"],
+    stack: ["Java", "Spring Boot", "React", "Expo", "SQLite", "PostgreSQL"],
     category: "Agronegócio",
     color: "#0a1408",
   },
+  { name: "SecureTask API", logo: null, desc: "API REST de tarefas em Rust, com JWT e persistência PostgreSQL; validação de segurança em andamento.", stack: ["Rust","Axum","PostgreSQL","Docker"], category: "Backend", color: "#081420", repository: "https://github.com/diogo2104/securetask-rust-api" },
+  { name: "ChocaFácil Mobile", logo: null, desc: "Aplicativo de acompanhamento de chocagens com armazenamento offline.", stack: ["React Native","Expo","SQLite","TypeScript"], category: "Mobile", color: "#081420", repository: "https://github.com/diogo2104/chocafacil-mobile" },
+  { name: "Projeto Embras", logo: null, desc: "Aplicação de gerenciamento de publicidades desenvolvida como teste técnico.", stack: ["Angular","Rails","PostgreSQL","Docker"], category: "Web", color: "#081420", repository: "https://github.com/diogo2104/projeto-embras" },
+  { name: "Sistema de Vendas React", logo: null, desc: "Interface de gestão comercial e backend PHP/MySQL em revisão.", stack: ["React","TypeScript","PHP","MySQL"], category: "ERP / PDV", color: "#081420", repository: "https://github.com/diogo2104/Sistemas-de-Vendas-React" },
 ];
 
 const skills = [
   { category: "Front-end", icon: Globe, items: ["React", "Angular", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"] },
-  { category: "Back-end", icon: Server, items: ["Java", "Spring Boot", "Ruby on Rails", "Node.js", "Express", "Python"] },
-  { category: "Banco de Dados", icon: Database, items: ["PostgreSQL", "MySQL", "SQLite", "API REST"] },
-  { category: "Ferramentas", icon: Code2, items: ["Git", "GitHub", "Scrum", "Kanban", "Power BI"] },
+  { category: "Back-end", icon: Server, items: ["Java", "Spring Boot", "Ruby on Rails", "Node.js", "Express", "Python", "Rust", "PHP"] },
+  { category: "Mobile", icon: Globe, items: ["React Native", "Expo", "SQLite"] },
+  { category: "Banco de Dados", icon: Database, items: ["PostgreSQL", "MySQL", "SQLite"] },
+  { category: "Ferramentas", icon: Code2, items: ["Git", "GitHub", "Docker", "GitHub Actions", "Scrum", "Kanban", "Power BI"] },
   { category: "Cibersegurança", icon: Shield, items: ["Segurança Web", "OWASP Top 10", "Análise de Vulnerabilidades", "Redes", "Linux", "Em aprendizado"] },
 ];
 
@@ -104,7 +121,7 @@ const certifications = [
   { title: "Análise de Dados com Python", org: "Anhanguera", year: "2024" },
 ];
 
-const categories = ["Todos", "ERP / PDV", "Food & Beverage", "Gestão", "Web", "Agronegócio"];
+const categories = ["Todos", "ERP / PDV", "Food & Beverage", "Gestão", "Web", "Agronegócio", "Backend", "Mobile"];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -126,13 +143,26 @@ export default function App() {
         }
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeMenu = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        document.getElementById("portfolio-menu-toggle")?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeMenu);
+    return () => document.removeEventListener("keydown", closeMenu);
+  }, [menuOpen]);
+
   const scrollTo = (href: string) => {
     setMenuOpen(false);
-    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
@@ -147,8 +177,9 @@ export default function App() {
         }}
       />
 
+      <a href="#sobre" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:text-black focus:p-3">Pular para o conteúdo</a>
       {/* ── NAV ── */}
-      <nav
+      <nav aria-label="Navegação principal"
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
           background: scrolled ? "rgba(6,16,30,0.96)" : "transparent",
@@ -187,7 +218,7 @@ export default function App() {
             </a>
           </div>
 
-          <button className="lg:hidden p-1 text-foreground" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
+          <button className="lg:hidden p-1 text-foreground" onClick={() => setMenuOpen(!menuOpen)} id="portfolio-menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls={menuOpen ? "portfolio-mobile-nav" : undefined}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -195,7 +226,7 @@ export default function App() {
         {/* Mobile menu */}
         {menuOpen && (
           <div
-            className="lg:hidden px-4 pb-5 pt-2 flex flex-col gap-1"
+            id="portfolio-mobile-nav" className="lg:hidden px-4 pb-5 pt-2 flex flex-col gap-1"
             style={{ background: "rgba(6,16,30,0.98)", borderBottom: "1px solid rgba(29,143,232,0.15)" }}
           >
             {navLinks.map((l) => (
@@ -222,7 +253,8 @@ export default function App() {
       </nav>
 
       {/* ── HERO ── */}
-      <section id="sobre" className="relative min-h-screen flex items-center pt-16 sm:pt-20" style={{ zIndex: 1 }}>
+      <main>
+      <section id="sobre" tabIndex={-1} className="relative min-h-screen flex items-center pt-16 sm:pt-20" style={{ zIndex: 1 }}>
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
           <div style={{ width: "min(700px, 100vw)", height: "min(700px, 100vw)", background: "radial-gradient(ellipse,rgba(29,143,232,0.1) 0%,transparent 70%)" }} />
         </div>
@@ -309,8 +341,8 @@ export default function App() {
                   className="absolute -bottom-4 -left-5 sm:-bottom-5 sm:-left-8 px-3 sm:px-4 py-2 sm:py-3 rounded-xl"
                   style={{ background: "#0d1c30", border: "1px solid rgba(29,143,232,0.3)", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
                 >
-                  <div className="text-xs font-semibold" style={{ color: "#1d8fe8" }}>Sistemas entregues</div>
-                  <div className="text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>8+</div>
+                  <div className="text-xs font-semibold" style={{ color: "#1d8fe8" }}>Projetos apresentados</div>
+                  <div className="text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>{projects.length}</div>
                 </div>
                 <div
                   className="absolute -top-4 -right-4 sm:-top-5 sm:-right-6 px-3 sm:px-4 py-2 sm:py-3 rounded-xl"
@@ -337,10 +369,10 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionLabel label="Portfólio" />
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>
-            Sistemas Desenvolvidos
+            Projetos e sistemas
           </h2>
           <p className="mb-8 sm:mb-10 max-w-xl text-sm sm:text-base" style={{ color: "#6b8aa8" }}>
-            Soluções completas para diferentes segmentos de mercado, da idealização à entrega.
+            Projetos de software para diferentes segmentos, incluindo protótipos e soluções em desenvolvimento. Consulte os repositórios públicos para escopo e estado de validação.
           </p>
 
           {/* Filter chips — horizontal scroll on mobile */}
@@ -349,6 +381,7 @@ export default function App() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
+                aria-pressed={filter === cat}
                 className="flex-shrink-0 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200"
                 style={{
                   background: filter === cat ? "#1d8fe8" : "rgba(29,143,232,0.08)",
@@ -588,9 +621,10 @@ export default function App() {
         </div>
       </section>
 
+      </main>
       {/* ── FOOTER ── */}
       <footer className="py-6 sm:py-8 text-center text-xs sm:text-sm" style={{ borderTop: "1px solid rgba(29,143,232,0.12)", color: "#3a5a7a" }}>
-        <p>© 2025 Diogo Alessandro de Paula · Desenvolvido com <span style={{ color: "#1d8fe8" }}>React + TypeScript</span></p>
+        <p>© {new Date().getFullYear()} Diogo Alessandro de Paula · Desenvolvido com <span style={{ color: "#1d8fe8" }}>React + TypeScript</span></p>
       </footer>
 
       <style>{`
@@ -610,7 +644,7 @@ function SectionLabel({ label, center }: { label: string; center?: boolean }) {
   );
 }
 
-function ProjectCard({ project }: { project: typeof projects[0] }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       className="group relative rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
@@ -649,6 +683,7 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           {project.name}
         </h3>
         <p className="text-xs sm:text-sm leading-relaxed flex-1" style={{ color: "#6b8aa8" }}>{project.desc}</p>
+        {project.repository && <a href={project.repository} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-cyan-300 underline" aria-label={`Ver repositório de ${project.name}`}><Github size={16} /> Ver código no GitHub</a>}
         <div className="flex flex-wrap gap-1.5 mt-1">
           {project.stack.map((t) => (
             <span key={t} className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(29,143,232,0.08)", color: "#7dd3fc", border: "1px solid rgba(29,143,232,0.14)" }}>
