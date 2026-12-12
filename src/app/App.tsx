@@ -143,13 +143,26 @@ export default function App() {
         }
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeMenu = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        document.getElementById("portfolio-menu-toggle")?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeMenu);
+    return () => document.removeEventListener("keydown", closeMenu);
+  }, [menuOpen]);
+
   const scrollTo = (href: string) => {
     setMenuOpen(false);
-    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   return (
@@ -164,8 +177,9 @@ export default function App() {
         }}
       />
 
+      <a href="#sobre" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-white focus:text-black focus:p-3">Pular para o conteúdo</a>
       {/* ── NAV ── */}
-      <nav
+      <nav aria-label="Navegação principal"
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
           background: scrolled ? "rgba(6,16,30,0.96)" : "transparent",
@@ -204,7 +218,7 @@ export default function App() {
             </a>
           </div>
 
-          <button className="lg:hidden p-1 text-foreground" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
+          <button className="lg:hidden p-1 text-foreground" onClick={() => setMenuOpen(!menuOpen)} id="portfolio-menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls={menuOpen ? "portfolio-mobile-nav" : undefined}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -212,7 +226,7 @@ export default function App() {
         {/* Mobile menu */}
         {menuOpen && (
           <div
-            className="lg:hidden px-4 pb-5 pt-2 flex flex-col gap-1"
+            id="portfolio-mobile-nav" className="lg:hidden px-4 pb-5 pt-2 flex flex-col gap-1"
             style={{ background: "rgba(6,16,30,0.98)", borderBottom: "1px solid rgba(29,143,232,0.15)" }}
           >
             {navLinks.map((l) => (
@@ -239,7 +253,8 @@ export default function App() {
       </nav>
 
       {/* ── HERO ── */}
-      <section id="sobre" className="relative min-h-screen flex items-center pt-16 sm:pt-20" style={{ zIndex: 1 }}>
+      <main>
+      <section id="sobre" tabIndex={-1} className="relative min-h-screen flex items-center pt-16 sm:pt-20" style={{ zIndex: 1 }}>
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
           <div style={{ width: "min(700px, 100vw)", height: "min(700px, 100vw)", background: "radial-gradient(ellipse,rgba(29,143,232,0.1) 0%,transparent 70%)" }} />
         </div>
@@ -366,6 +381,7 @@ export default function App() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
+                aria-pressed={filter === cat}
                 className="flex-shrink-0 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200"
                 style={{
                   background: filter === cat ? "#1d8fe8" : "rgba(29,143,232,0.08)",
@@ -605,6 +621,7 @@ export default function App() {
         </div>
       </section>
 
+      </main>
       {/* ── FOOTER ── */}
       <footer className="py-6 sm:py-8 text-center text-xs sm:text-sm" style={{ borderTop: "1px solid rgba(29,143,232,0.12)", color: "#3a5a7a" }}>
         <p>© {new Date().getFullYear()} Diogo Alessandro de Paula · Desenvolvido com <span style={{ color: "#1d8fe8" }}>React + TypeScript</span></p>
