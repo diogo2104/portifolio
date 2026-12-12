@@ -22,7 +22,17 @@ const navLinks = [
   { label: "Contato", href: "#contato" },
 ];
 
-const projects = [
+type Project = {
+  name: string;
+  logo: string | null;
+  desc: string;
+  stack: string[];
+  category: string;
+  color: string;
+  repository?: string;
+};
+
+const projects: Project[] = [
   {
     name: "DP Construsys",
     logo: logoConstrusys,
@@ -65,6 +75,7 @@ const projects = [
   },
   {
     name: "Creperia Mix Sabores",
+    repository: "https://github.com/diogo2104/sistem-creperia",
     logo: logoMixSabores,
     desc: "Protótipo de gestão comercial com telas de vendas, pedidos, estoque e relatórios; backend em desenvolvimento.",
     stack: ["React", "TypeScript", "Ruby on Rails", "PostgreSQL"],
@@ -73,6 +84,7 @@ const projects = [
   },
   {
     name: "Portal Lagoinha",
+    repository: "https://github.com/diogo2104/Site-PortalLagoinha",
     logo: null,
     desc: "Site de conteúdo regional, eventos e informações locais; área administrativa ainda demonstrativa.",
     stack: ["HTML", "CSS", "JavaScript"],
@@ -87,6 +99,10 @@ const projects = [
     category: "Agronegócio",
     color: "#0a1408",
   },
+  { name: "SecureTask API", logo: null, desc: "API REST de tarefas em Rust, com JWT e persistência PostgreSQL; validação de segurança em andamento.", stack: ["Rust","Axum","PostgreSQL","Docker"], category: "Backend", color: "#081420", repository: "https://github.com/diogo2104/securetask-rust-api" },
+  { name: "ChocaFácil Mobile", logo: null, desc: "Aplicativo de acompanhamento de chocagens com armazenamento offline.", stack: ["React Native","Expo","SQLite","TypeScript"], category: "Mobile", color: "#081420", repository: "https://github.com/diogo2104/chocafacil-mobile" },
+  { name: "Projeto Embras", logo: null, desc: "Aplicação de gerenciamento de publicidades desenvolvida como teste técnico.", stack: ["Angular","Rails","PostgreSQL","Docker"], category: "Web", color: "#081420", repository: "https://github.com/diogo2104/projeto-embras" },
+  { name: "Sistema de Vendas React", logo: null, desc: "Interface de gestão comercial e backend PHP/MySQL em revisão.", stack: ["React","TypeScript","PHP","MySQL"], category: "ERP / PDV", color: "#081420", repository: "https://github.com/diogo2104/Sistemas-de-Vendas-React" },
 ];
 
 const skills = [
@@ -105,7 +121,7 @@ const certifications = [
   { title: "Análise de Dados com Python", org: "Anhanguera", year: "2024" },
 ];
 
-const categories = ["Todos", "ERP / PDV", "Food & Beverage", "Gestão", "Web", "Agronegócio"];
+const categories = ["Todos", "ERP / PDV", "Food & Beverage", "Gestão", "Web", "Agronegócio", "Backend", "Mobile"];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -611,7 +627,7 @@ function SectionLabel({ label, center }: { label: string; center?: boolean }) {
   );
 }
 
-function ProjectCard({ project }: { project: typeof projects[0] }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       className="group relative rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
@@ -650,6 +666,7 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
           {project.name}
         </h3>
         <p className="text-xs sm:text-sm leading-relaxed flex-1" style={{ color: "#6b8aa8" }}>{project.desc}</p>
+        {project.repository && <a href={project.repository} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-cyan-300 underline" aria-label={`Ver repositório de ${project.name}`}><Github size={16} /> Ver código no GitHub</a>}
         <div className="flex flex-wrap gap-1.5 mt-1">
           {project.stack.map((t) => (
             <span key={t} className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(29,143,232,0.08)", color: "#7dd3fc", border: "1px solid rgba(29,143,232,0.14)" }}>
