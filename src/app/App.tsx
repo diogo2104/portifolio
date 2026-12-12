@@ -26,7 +26,7 @@ const projects = [
   {
     name: "DP Construsys",
     logo: logoConstrusys,
-    desc: "PDV e ERP completo para materiais de construção: vendas, caixa, estoque, clientes, fornecedores e relatórios.",
+    desc: "Projeto de PDV e ERP para materiais de construção: vendas, caixa, estoque, clientes, fornecedores e relatórios.",
     stack: ["React", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
     category: "ERP / PDV",
     color: "#0c1a30",
@@ -66,7 +66,7 @@ const projects = [
   {
     name: "Creperia Mix Sabores",
     logo: logoMixSabores,
-    desc: "PDV e ERP para creperia: vendas, pedidos, caixa, estoque, clientes, despesas e relatórios administrativos.",
+    desc: "Protótipo de gestão comercial com telas de vendas, pedidos, estoque e relatórios; backend em desenvolvimento.",
     stack: ["React", "TypeScript", "Ruby on Rails", "PostgreSQL"],
     category: "Food & Beverage",
     color: "#140e04",
@@ -74,8 +74,8 @@ const projects = [
   {
     name: "Portal Lagoinha",
     logo: null,
-    desc: "Plataforma web institucional reunindo site, blog de conteúdos e geração de impressões para o Portal Lagoinha.",
-    stack: ["React", "TypeScript", "Node.js", "Express"],
+    desc: "Site de conteúdo regional, eventos e informações locais; área administrativa ainda demonstrativa.",
+    stack: ["HTML", "CSS", "JavaScript"],
     category: "Web",
     color: "#08121e",
   },
@@ -83,7 +83,7 @@ const projects = [
     name: "AgroGesys",
     logo: null,
     desc: "Gestão de propriedades rurais com rebanhos, pesagens, vacinações, reprodução, produção de leite e relatórios.",
-    stack: ["Ruby on Rails", "React", "Angular", "TypeScript", "PostgreSQL"],
+    stack: ["Java", "Spring Boot", "React", "Expo", "SQLite", "PostgreSQL"],
     category: "Agronegócio",
     color: "#0a1408",
   },
@@ -309,8 +309,8 @@ export default function App() {
                   className="absolute -bottom-4 -left-5 sm:-bottom-5 sm:-left-8 px-3 sm:px-4 py-2 sm:py-3 rounded-xl"
                   style={{ background: "#0d1c30", border: "1px solid rgba(29,143,232,0.3)", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
                 >
-                  <div className="text-xs font-semibold" style={{ color: "#1d8fe8" }}>Sistemas entregues</div>
-                  <div className="text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>8+</div>
+                  <div className="text-xs font-semibold" style={{ color: "#1d8fe8" }}>Projetos apresentados</div>
+                  <div className="text-xl sm:text-2xl font-bold" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>{projects.length}</div>
                 </div>
                 <div
                   className="absolute -top-4 -right-4 sm:-top-5 sm:-right-6 px-3 sm:px-4 py-2 sm:py-3 rounded-xl"
@@ -337,10 +337,10 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionLabel label="Portfólio" />
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" style={{ fontFamily: "'Rajdhani', sans-serif", color: "#e8f0f8" }}>
-            Sistemas Desenvolvidos
+            Projetos e sistemas
           </h2>
           <p className="mb-8 sm:mb-10 max-w-xl text-sm sm:text-base" style={{ color: "#6b8aa8" }}>
-            Soluções completas para diferentes segmentos de mercado, da idealização à entrega.
+            Projetos de software para diferentes segmentos, incluindo protótipos e soluções em desenvolvimento. Consulte os repositórios públicos para escopo e estado de validação.
           </p>
 
           {/* Filter chips — horizontal scroll on mobile */}
@@ -590,7 +590,7 @@ export default function App() {
 
       {/* ── FOOTER ── */}
       <footer className="py-6 sm:py-8 text-center text-xs sm:text-sm" style={{ borderTop: "1px solid rgba(29,143,232,0.12)", color: "#3a5a7a" }}>
-        <p>© 2025 Diogo Alessandro de Paula · Desenvolvido com <span style={{ color: "#1d8fe8" }}>React + TypeScript</span></p>
+        <p>© {new Date().getFullYear()} Diogo Alessandro de Paula · Desenvolvido com <span style={{ color: "#1d8fe8" }}>React + TypeScript</span></p>
       </footer>
 
       <style>{`
