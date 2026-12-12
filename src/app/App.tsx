@@ -91,9 +91,10 @@ const projects = [
 
 const skills = [
   { category: "Front-end", icon: Globe, items: ["React", "Angular", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"] },
-  { category: "Back-end", icon: Server, items: ["Java", "Spring Boot", "Ruby on Rails", "Node.js", "Express", "Python"] },
-  { category: "Banco de Dados", icon: Database, items: ["PostgreSQL", "MySQL", "SQLite", "API REST"] },
-  { category: "Ferramentas", icon: Code2, items: ["Git", "GitHub", "Scrum", "Kanban", "Power BI"] },
+  { category: "Back-end", icon: Server, items: ["Java", "Spring Boot", "Ruby on Rails", "Node.js", "Express", "Python", "Rust", "PHP"] },
+  { category: "Mobile", icon: Globe, items: ["React Native", "Expo", "SQLite"] },
+  { category: "Banco de Dados", icon: Database, items: ["PostgreSQL", "MySQL", "SQLite"] },
+  { category: "Ferramentas", icon: Code2, items: ["Git", "GitHub", "Docker", "GitHub Actions", "Scrum", "Kanban", "Power BI"] },
   { category: "Cibersegurança", icon: Shield, items: ["Segurança Web", "OWASP Top 10", "Análise de Vulnerabilidades", "Redes", "Linux", "Em aprendizado"] },
 ];
 
