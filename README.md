@@ -25,10 +25,15 @@ npm run build
 - `guidelines/`: orientações.
 - `ATTRIBUTIONS.md`: créditos de terceiros.
 
-## Design
-[Referência original no Figma](https://www.figma.com/design/N6w2gtFSPlMWaBSzN44qxH/Criar-portf%C3%B3lio-pessoal).
-
 ## Contato
 [GitHub](https://github.com/diogo2104) · [LinkedIn](https://www.linkedin.com/in/diogo-alessandro-643575294)
 
 **Autor:** Diogo Alessandro de Paula.
+
+## Projetos públicos e revisão
+
+A interface distingue projetos em desenvolvimento de sistemas homologados e apresenta links diretos para repositórios públicos. As descrições indicam o escopo encontrado no código; não certificam a entrega comercial. O perfil contém dados profissionais públicos: confirme contatos, currículo e autorização de imagens antes de publicar.
+
+## Verificação antes do deploy
+
+Execute `npm ci` e `npm run build`. Confira os links, filtros, menu móvel, foco por teclado, contraste e layout em telas diferentes. Os metadados permitem indexação quando publicados; não há garantia de posicionamento em buscadores. A revisão permanece em branch separada até homologação.
